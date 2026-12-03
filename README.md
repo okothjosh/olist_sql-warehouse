@@ -24,10 +24,32 @@ The initial version focuses on the publicly available Olist Brazilian e-commerce
 - Analytical definitions (such as what counts as sales, how cancelled orders are treated, and how delivery time is calculated) must be documented alongside the relevant queries.
 - This project is educational. Findings depend on the dataset release and documented assumptions and should not be treated as operational business reporting.
 
+## Database and dataset
+
+This project uses **MySQL Server 8.0 or later**. The initial setup script creates a database named `olist_warehouse`. In MySQL, databases serve as namespaces; tables will use prefixes such as `raw_`, `stg_`, `dim_`, and `fact_` to distinguish warehouse layers.
+
+Download the **Brazilian E-Commerce Public Dataset by Olist** from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the CSV files into the local `data/` directory, and record the dataset release and download date in [`docs/dataset-notes.md`](docs/dataset-notes.md). Do not commit the CSVs; `data/` is ignored by Git.
+
+## Getting started
+
+1. Install and start MySQL Server 8.0+ and open a MySQL client (for example, MySQL Workbench or the `mysql` command-line client).
+2. Download and extract the Olist CSV dataset into `data/`.
+3. Record the source/release and inspect the files using the checklist in `docs/dataset-notes.md`.
+4. Run `sql/00_setup.sql` to create the database.
+5. Continue with the remaining SQL scripts in order. The raw table definitions and import commands will be written after the CSV headers and local import method have been verified.
+
+For the command-line client, from the repository root run:
+
+```bash
+mysql -u YOUR_MYSQL_USER -p < sql/00_setup.sql
+```
+
+Replace `YOUR_MYSQL_USER` with your MySQL username. The script creates the database if needed and does not drop existing databases or tables.
+
 ## Project workflow
 The SQL scripts are intended to be run in sequence:
 
-1. `sql/00_setup.sql` — prepare database schemas and settings.
+1. `sql/00_setup.sql` — prepare the database.
 2. `sql/01_load_raw.sql` — create and load raw tables.
 3. `sql/02_quality_checks.sql` — inspect completeness, duplicates, valid values, and relationships.
 4. `sql/03_dimensions.sql` — build descriptive dimensions.
@@ -35,4 +57,4 @@ The SQL scripts are intended to be run in sequence:
 6. `sql/05_analysis.sql` — answer the project questions.
 7. `sql/06_performance.sql` — review query performance and add justified optimizations.
 
-The database engine, setup instructions, dataset source, and detailed run commands will be documented once confirmed for the project environment.
+The CSV files have not yet been inspected, so table definitions, exact file names, row counts, date coverage, import configuration, and data-quality findings remain to be filled in after the dataset is downloaded locally.

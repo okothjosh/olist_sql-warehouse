@@ -1,0 +1,6 @@
+# Ignore local Olist source data and extracted CSV files
+/data/
+
+# MySQL local artifacts
+*.sql.gz
+*.mysql
